@@ -291,7 +291,7 @@ export default function Home() {
 							</p>
 							<p className="text-foreground/60 leading-relaxed text-xl">
 								<strong className="text-foreground">
-									Looking for a web developer?
+									Looking for a developer?
 								</strong>{" "}
 								I&apos;m available for hire! From startups to
 								established brands, I help businesses build
