@@ -256,7 +256,7 @@ export default function Home() {
 									href={url}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="social-link text-gray-400 hover:text-white hover:rounded-full p-2.5 hover:bg-foreground/5 duration-300"
+									className="social-lin text-gray-400 hover:text-white hover:rounded-full p-2.5 hover:bg-foreground/5 duration-300"
 								>
 									<Icon className="size-5" />
 								</a>
