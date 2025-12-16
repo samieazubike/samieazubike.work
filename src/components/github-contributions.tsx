@@ -2,6 +2,7 @@
 
 import {useQuery} from "@tanstack/react-query";
 import {fetchGithubContributions} from "@/lib/github-api";
+import {ScrollArea, ScrollBar} from "./ui/scroll-area";
 
 interface ContributionDay {
 	contributionCount: number;
@@ -20,6 +21,10 @@ interface ContributionsData {
 
 const GITHUB_USERNAME = "samieazubike";
 
+// Cell size in pixels
+const CELL_SIZE = 10;
+const CELL_GAP = 3;
+
 export function GitHubContributions() {
 	const {
 		data: contributions,
@@ -33,19 +38,11 @@ export function GitHubContributions() {
 	});
 
 	const getLevelColor = (count: number) => {
-		if (count === 0) return "bg-gray-800";
-		if (count <= 3) return "bg-green-900";
-		if (count <= 6) return "bg-green-700";
-		if (count <= 9) return "bg-green-500";
-		return "bg-green-400";
-	};
-
-	const getLevel = (count: number) => {
-		if (count === 0) return 0;
-		if (count <= 3) return 1;
-		if (count <= 6) return 2;
-		if (count <= 9) return 3;
-		return 4;
+		if (count === 0) return "bg-[#161b22]";
+		if (count <= 3) return "bg-[#0e4429]";
+		if (count <= 6) return "bg-[#006d32]";
+		if (count <= 9) return "bg-[#26a641]";
+		return "bg-[#39d353]";
 	};
 
 	const months = [
@@ -65,7 +62,7 @@ export function GitHubContributions() {
 
 	if (isLoading) {
 		return (
-			<div className="bg-gray-900/50 border border-gray-700 rounded-lg p-6">
+			<div className="bg-[#0d1117] border border-[#30363d] rounded-lg p-4">
 				<div className="flex items-center justify-center gap-2">
 					<div className="animate-spin rounded-full h-4 w-4 border-2 border-gray-400 border-t-transparent" />
 					<span className="text-sm text-gray-400">
@@ -78,8 +75,8 @@ export function GitHubContributions() {
 
 	if (error || !contributions) {
 		return (
-			<div className="bg-gray-900/50 border border-yellow-600/50 rounded-lg p-6">
-				<div className="flex items-center gap-2 mb-4">
+			<div className="bg-[#0d1117] border border-yellow-600/50 rounded-lg p-4">
+				<div className="flex items-center gap-2">
 					<svg
 						className="w-4 h-4 text-yellow-500"
 						fill="currentColor"
@@ -101,17 +98,30 @@ export function GitHubContributions() {
 		);
 	}
 
-	// Get month labels from the weeks data
+	// Normalize weeks to always have 7 days (pad with empty days if needed)
+	const normalizedWeeks = contributions.weeks.map((week, weekIndex) => {
+		const days: (ContributionDay | null)[] = Array(7).fill(null);
+
+		week.contributionDays.forEach((day) => {
+			days[day.weekday] = day;
+		});
+
+		return days;
+	});
+
+	// Get month labels positioned correctly
 	const getMonthLabels = () => {
-		const labels: {month: string; index: number}[] = [];
+		const labels: {month: string; weekIndex: number}[] = [];
 		let lastMonth = -1;
 
 		contributions.weeks.forEach((week, weekIndex) => {
-			if (week.contributionDays.length > 0) {
-				const date = new Date(week.contributionDays[0].date);
+			// Find the first valid day in the week to determine month
+			const firstDay = week.contributionDays.find((d) => d.date);
+			if (firstDay) {
+				const date = new Date(firstDay.date);
 				const month = date.getMonth();
 				if (month !== lastMonth) {
-					labels.push({month: months[month], index: weekIndex});
+					labels.push({month: months[month], weekIndex});
 					lastMonth = month;
 				}
 			}
@@ -121,89 +131,153 @@ export function GitHubContributions() {
 	};
 
 	const monthLabels = getMonthLabels();
+	const totalWeeks = contributions.weeks.length;
+	const gridWidth = totalWeeks * (CELL_SIZE + CELL_GAP);
 
 	return (
-		<div className="bg-foreground/2 border border-foreground/5 rounded-lg p-6">
-			<div className="overflow-x-auto">
+		<div className="bg-foreground/3 border border-foreground/8 rounded-lg p-4 overflow-x-auto">
+			<ScrollArea className={`min-w-[${gridWidth + 40}px]`}>
 				{/* Month labels */}
-				<div className="flex mb-2 ml-8">
-					{monthLabels.map(({month, index}) => (
-						<div
-							key={`${month}-${index}`}
-							className="text-xs text-gray-500"
-							style={{
-								position: "relative",
-								left: `${index * 12}px`,
-								marginRight: "auto",
-							}}
-						>
-							{month}
-						</div>
-					))}
+				<div
+					className="flex mb-1 text-xs text-[#7d8590]"
+					style={{marginLeft: 32}}
+				>
+					{monthLabels.map(({month, weekIndex}, i) => {
+						const nextWeekIndex =
+							monthLabels[i + 1]?.weekIndex ?? totalWeeks;
+						const width =
+							(nextWeekIndex - weekIndex) *
+							(CELL_SIZE + CELL_GAP);
+						return (
+							<div
+								key={`${month}-${weekIndex}`}
+								style={{width}}
+								className="shrink-0"
+							>
+								{month}
+							</div>
+						);
+					})}
 				</div>
 
 				{/* Contribution grid */}
-				<div className="flex gap-1">
+				<div className="flex">
 					{/* Day labels */}
-					<div className="flex flex-col gap-1 justify-start mr-2">
-						<div className="text-xs text-gray-500 h-[10px]"></div>
-						<div className="text-xs text-gray-500 h-[10px] leading-[10px]">
+					<div
+						className="flex flex-col text-xs text-[#7d8590] mr-1"
+						style={{gap: CELL_GAP}}
+					>
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						></div>
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						>
 							Mon
 						</div>
-						<div className="text-xs text-gray-500 h-[10px]"></div>
-						<div className="text-xs text-gray-500 h-[10px] leading-[10px]">
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						></div>
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						>
 							Wed
 						</div>
-						<div className="text-xs text-gray-500 h-[10px]"></div>
-						<div className="text-xs text-gray-500 h-[10px] leading-[10px]">
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						></div>
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						>
 							Fri
 						</div>
-						<div className="text-xs text-gray-500 h-[10px]"></div>
+						<div
+							style={{
+								height: CELL_SIZE,
+								lineHeight: `${CELL_SIZE}px`,
+							}}
+						></div>
 					</div>
 
 					{/* Contribution squares */}
-					<div className="flex gap-[3px]">
-						{contributions.weeks.map((week, weekIndex) => (
+					<div className="flex" style={{gap: CELL_GAP}}>
+						{normalizedWeeks.map((week, weekIndex) => (
 							<div
 								key={weekIndex}
-								className="flex flex-col gap-[3px]"
+								className="flex flex-col"
+								style={{gap: CELL_GAP}}
 							>
-								{week.contributionDays.map((day, dayIndex) => (
+								{week.map((day, dayIndex) => (
 									<div
 										key={dayIndex}
-										className={`w-[10px] h-[10px] rounded-sm ${getLevelColor(
-											day.contributionCount
-										)}`}
-										title={`${day.contributionCount} contributions on ${day.date}`}
+										className={`rounded-[2px] ${
+											day
+												? getLevelColor(
+														day.contributionCount
+												  )
+												: "bg-[#161b22]"
+										}`}
+										style={{
+											width: CELL_SIZE,
+											height: CELL_SIZE,
+										}}
+										title={
+											day
+												? `${day.contributionCount} contributions on ${day.date}`
+												: "No contributions"
+										}
 									/>
 								))}
 							</div>
 						))}
 					</div>
 				</div>
-			</div>
 
-			{/* Legend */}
-			<div className="flex items-center justify-between mt-4 text-xs">
-				<span className="text-gray-400">
-					{contributions.totalContributions.toLocaleString()}{" "}
-					contributions in the last year
-				</span>
-				<div className="flex items-center gap-1">
-					<span className="text-gray-500">Less</span>
-					<div className="flex gap-1">
-						{[0, 1, 2, 3, 4].map((level) => (
-							<div
-								key={level}
-								className={`w-[10px] h-[10px] rounded-sm ${getLevelColor(
-									level === 0 ? 0 : level * 3
-								)}`}
-							/>
-						))}
+				{/* Legend and link */}
+				<div className="flex items-center justify-between mt-2 text-xs text-[#7d8590]">
+					<span>
+						{contributions.totalContributions} contributions in the
+						last year
+					</span>
+					<div className="flex items-center gap-1">
+						<span>Less</span>
+						<div className="flex" style={{gap: 2}}>
+							{[0, 1, 4, 7, 10].map((count, i) => (
+								<div
+									key={i}
+									className={`rounded-[2px] ${getLevelColor(
+										count
+									)}`}
+									style={{
+										width: CELL_SIZE,
+										height: CELL_SIZE,
+									}}
+								/>
+							))}
+						</div>
+						<span>More</span>
 					</div>
-					<span className="text-gray-500">More</span>
-				</div>
-			</div>
+                </div>
+                <ScrollBar orientation="horizontal" />
+			</ScrollArea>
 		</div>
 	);
 }

@@ -41,7 +41,7 @@ const techStack = [
 
 const TechIcon = ({icon: Icon}: (typeof techStack)[0]) => {
 	// Default emoji icon
-	return <Icon className="w-10 h-10 text-foreground" />;
+	return <Icon className="size-14 text-foreground" />;
 };
 
 export const TechStack = () => {
@@ -72,11 +72,11 @@ export const TechStack = () => {
 	);
 
 	const handleMouseEnter = () => {
-		// tweenRef.current?.pause();
+		tweenRef.current?.pause();
 	};
 
 	const handleMouseLeave = () => {
-		// tweenRef.current?.resume();
+		tweenRef.current?.resume();
 	};
 
 	return (

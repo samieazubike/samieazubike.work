@@ -215,9 +215,12 @@ export default function Home() {
 							/>
 							<div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
 							<div className="absolute inset-0 flex items-center justify-center">
-								<h2 className="hero-text text-xl md:text-2xl font-serif italic text-white text-shadow">
+								<p
+									className="hero-text text-xl md:text-2xl font-serif italic text-white text-shadow"
+									aria-label="My motto"
+								>
 									Build · Ship · Learn · Repeat
-								</h2>
+								</p>
 							</div>
 						</div>
 
@@ -235,13 +238,16 @@ export default function Home() {
 					</div>
 
 					<div className="profile-info mt-24">
-						<h1 className=" text-[2rem] font-extrabold mb-2">
+						<h1 className="text-[2rem] font-extrabold mb-2">
 							Samie Azubike
 						</h1>
-						<p className="text-lg mb-4 text-foreground/70">
-							Fullstack Engineer {"{Springboot, Laravel, Nextjs}"}{" "}
-							· Solidity Dev 🧑‍💻
-						</p>
+						<h2 className="text-lg mb-4 text-foreground/70">
+							<span itemProp="jobTitle">
+								Fullstack Software Engineer
+							</span>{" "}
+							in <span itemProp="address">Enugu, Nigeria</span> ·{" "}
+							Spring Boot · Laravel · Next.js · Solidity 🧑‍💻
+						</h2>
 
 						{/* Social Links */}
 						<div className="flex items-center gap-4 mb-8">
@@ -259,20 +265,39 @@ export default function Home() {
 						</div>
 
 						{/* Bio */}
-						<div className="prose prose-invert max-w-none">
-							<p className="text-foreground/60 leading-relaxed mb-4 text-xl">
-								<span className="text-foreground font-semibold">
+						<article
+							className="prose prose-invert max-w-none"
+							itemScope
+							itemType="https://schema.org/Person"
+						>
+							<p
+								className="text-foreground/60 leading-relaxed mb-4 text-xl"
+								itemProp="description"
+							>
+								<strong className="text-foreground">
 									I build from scratch.
-								</span>{" "}
-								experienced full-stack engineer with vast
-								knowledge in building and deploying
-								applications, whether on shared hosting or cloud
-								platforms like AWS. I love writing clean code,
-								following best practices, and adhering to
-								conventions while developing high-quality
-								solutions.
+								</strong>{" "}
+								As a <em>fullstack software engineer</em> and{" "}
+								<em>student entrepreneur</em> based in Enugu
+								State, South East Nigeria, I specialize in
+								building and deploying scalable web
+								applications. Whether you need a{" "}
+								<strong>website for your brand</strong>, a
+								custom web application, or a full-stack
+								solution, I deliver high-quality results using
+								modern technologies like Spring Boot, Laravel,
+								Next.js, React, and TypeScript.
 							</p>
-						</div>
+							<p className="text-foreground/60 leading-relaxed text-lg">
+								<strong className="text-foreground">
+									Looking for a web developer?
+								</strong>{" "}
+								I&apos;m available for hire! From startups to
+								established brands, I help businesses build
+								their digital presence with clean, maintainable
+								code deployed on cloud platforms like AWS.
+							</p>
+						</article>
 					</div>
 				</section>
 
@@ -280,65 +305,88 @@ export default function Home() {
 				<TechStack />
 
 				{/* GitHub Contributions */}
-				<section className="github-section mb-16">
+				<section
+					className="github-section mb-16"
+					aria-label="GitHub activity"
+				>
 					<h3 className="text-center text-sm text-gray-400 mb-4">
-						GitHub Contributions · @samieazubike
+						Proof of Work · Open Source Contributions
 					</h3>
 					<GitHubContributions />
+					<p className="text-center text-xs text-gray-500 mt-2">
+						Active contributor on GitHub @samieazubike
+					</p>
 				</section>
 
 				{/* CTA Section */}
-				<section className="cta-section text-center mb-16 space-y-6">
-					<p className="text-gray-400">
-						If you&apos;ve read this far, you might be interested in
-						what I do.
+				<section
+					className="cta-section text-center mb-16 space-y-6"
+					aria-label="Contact me"
+				>
+					<h3 className="text-xl font-semibold text-foreground">
+						Ready to Build Something Amazing?
+					</h3>
+					<p className="text-gray-400 max-w-md mx-auto">
+						Whether you&apos;re a startup looking for a fullstack
+						engineer, or a brand needing a professional website,
+						let&apos;s discuss your project.
 					</p>
 
 					<a
 						href="mailto:samieazubike@gmail.com"
-						className="cta-button inline-flex items-center justify-center gap-2 bg-foreground rounded-full p-3 px-6 "
+						className="cta-button inline-flex items-center justify-center gap-2 bg-foreground rounded-full p-3 px-6"
+						aria-label="Book a free consultation call with Samie Azubike"
 					>
 						<Image
 							src="/avatar.png"
-							alt="Samie Azubike avatar"
+							alt="Samie Azubike - Fullstack Engineer"
 							width={24}
 							height={24}
 							className="object-cover size-6 rounded-full"
 						/>
 						<span className="font-semibold text-base text-background">
-							Book a Free Call
+							Hire Me / Book a Free Call
 						</span>
 					</a>
 				</section>
 
 				{/* Footer */}
-				<footer className="border-t border-gray-800 pt-12">
+				<footer
+					className="border-t border-gray-800 pt-12"
+					role="contentinfo"
+				>
 					<div className="footer-content text-center mb-8">
 						<h3 className="text-lg font-semibold mb-2">
-							Let&apos;s connect
+							Let&apos;s Connect
 						</h3>
 						<p className="text-gray-400 text-sm">
-							Find me on these platforms
+							Fullstack Software Engineer · Enugu State, Nigeria
 						</p>
 					</div>
 
-					<div className="flex items-center justify-center gap-8 mb-8">
-						{social.map(({url, icon: Icon}, key) => (
+					<nav
+						className="flex items-center justify-center gap-8 mb-8"
+						aria-label="Social media links"
+					>
+						{social.map(({url, icon: Icon, name}, key) => (
 							<a
 								key={key}
 								href={url}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="footer-social flex items-center justify-center w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-								aria-label="GitHub"
+								aria-label={`Follow Samie Azubike on ${
+									name || "social media"
+								}`}
 							>
 								<Icon className="w-5 h-5" />
 							</a>
 						))}
-					</div>
+					</nav>
 
 					<p className="text-center text-sm text-gray-500">
-						© {new Date().getFullYear()} Samie Azubike.
+						© {new Date().getFullYear()} Samie Azubike · Software
+						Engineer in Nigeria
 					</p>
 				</footer>
 			</main>
