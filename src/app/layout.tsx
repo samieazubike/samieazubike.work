@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
 import localFont from "next/font/local";
+import {QueryProvider} from "@/providers/query-provider";
 import "./globals.css";
+import FloatingNavbar from "@/components/floating-navbar";
 
 const ppMori = localFont({
 	src: [
@@ -15,14 +17,14 @@ const ppMori = localFont({
 			style: "normal",
 		},
 	],
-	variable: "--font-pp-mori",
+	variable: "--font-mori",
 });
 
 const ppFraktionMono = localFont({
 	src: "../assets/PPFraktionMono-Bold-2a9840e2a87e47e9460526495f34ea18.woff",
 	weight: "700",
 	style: "normal",
-	variable: "--font-pp-fraktion-mono",
+	variable: "--font-fraktion-mono",
 });
 
 export const metadata: Metadata = {
@@ -41,7 +43,9 @@ export default function RootLayout({
 			<body
 				className={`${ppMori.variable} ${ppFraktionMono.variable} antialiased`}
 			>
-				{children}
+        <QueryProvider>{children}
+          <FloatingNavbar/>
+        </QueryProvider>
 			</body>
 		</html>
 	);
