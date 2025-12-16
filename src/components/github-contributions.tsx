@@ -123,7 +123,7 @@ export function GitHubContributions() {
 	const monthLabels = getMonthLabels();
 
 	return (
-		<div className="bg-gray-900/50 border border-gray-700 rounded-lg p-6">
+		<div className="bg-foreground/2 border border-foreground/5 rounded-lg p-6">
 			<div className="overflow-x-auto">
 				{/* Month labels */}
 				<div className="flex mb-2 ml-8">
