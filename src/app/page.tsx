@@ -245,8 +245,7 @@ export default function Home() {
 							<span itemProp="jobTitle">
 								Fullstack Software Engineer
 							</span>{" "}
-							in <span itemProp="address">Enugu, Nigeria</span> ·{" "}
-							Spring Boot · Laravel · Next.js · Solidity 🧑‍💻
+							· Spring Boot · Laravel · Next.js · Solidity 🧑‍💻
 						</h2>
 
 						{/* Social Links */}
@@ -266,7 +265,7 @@ export default function Home() {
 
 						{/* Bio */}
 						<article
-							className="prose prose-invert max-w-none"
+							className="prose prose-invert max-w-none flex flex-col gap-10 mt-10"
 							itemScope
 							itemType="https://schema.org/Person"
 						>
@@ -278,17 +277,19 @@ export default function Home() {
 									I build from scratch.
 								</strong>{" "}
 								As a <em>fullstack software engineer</em> and{" "}
-								<em>student entrepreneur</em> based in Enugu
-								State, South East Nigeria, I specialize in
-								building and deploying scalable web
-								applications. Whether you need a{" "}
+								<em>student entrepreneur</em> based in{" "}
+								<span itemProp="address">
+									Enugu State, South East Nigeria,
+								</span> {" "}
+								I specialize in building and deploying scalable
+								web applications. Whether you need a{" "}
 								<strong>website for your brand</strong>, a
 								custom web application, or a full-stack
 								solution, I deliver high-quality results using
 								modern technologies like Spring Boot, Laravel,
 								Next.js, React, and TypeScript.
 							</p>
-							<p className="text-foreground/60 leading-relaxed text-lg">
+							<p className="text-foreground/60 leading-relaxed text-xl">
 								<strong className="text-foreground">
 									Looking for a web developer?
 								</strong>{" "}
@@ -326,7 +327,7 @@ export default function Home() {
 					<h3 className="text-xl font-semibold text-foreground">
 						Ready to Build Something Amazing?
 					</h3>
-					<p className="text-gray-400 max-w-md mx-auto">
+					<p className="text-foreground/60 max-w-md mx-auto">
 						Whether you&apos;re a startup looking for a fullstack
 						engineer, or a brand needing a professional website,
 						let&apos;s discuss your project.
