@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import {QueryProvider} from "@/providers/query-provider";
 import "./globals.css";
 import FloatingNavbar from "@/components/floating-navbar";
+import Script from "next/script";
 
 const ppMori = localFont({
 	src: [
@@ -224,6 +225,21 @@ export default function RootLayout({
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(serviceJsonLd),
+					}}
+				/>
+
+				<Script
+					async
+					src="https://www.googletagmanager.com/gtag/js?id=G-D7PSM8DWF0"
+				/>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `
+							window.dataLayer = window.dataLayer || [];
+							function gtag(){dataLayer.push(arguments);}
+							gtag('js', new Date());
+							gtag('config', 'G-D7PSM8DWF0');
+						`,
 					}}
 				/>
 				<link rel="canonical" href="https://samieazubike.work" />
