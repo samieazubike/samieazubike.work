@@ -153,4 +153,8 @@
     -webkit-background-clip: text;
     background-image: var(--color-gradient);
   }
+
+  .font-fraktion {
+    font-family: var(--font-fraktion-mono), monospace;
+  }
 }

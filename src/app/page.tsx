@@ -9,6 +9,7 @@ import gsap from "gsap";
 import {useGSAP} from "@gsap/react";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {TechStack} from "@/components/techstack";
+import Link from "next/link";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -183,18 +184,18 @@ export default function Home() {
 						Samie Azubike.
 					</h1>
 					<nav className="flex items-center gap-6">
-						<a
-							href="#proof-of-work"
+						<Link
+							href="/proof-of-work"
 							className="text-sm text-gray-400 hover:text-white transition-colors"
 						>
 							Proof of Work
-						</a>
-						<a
+						</Link>
+						<Link
 							href="#blogs"
 							className="text-sm text-gray-400 hover:text-white transition-colors"
 						>
 							Blogs
-						</a>
+						</Link>
 						<ThemeToggle />
 					</nav>
 				</div>

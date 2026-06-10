@@ -242,7 +242,6 @@ export default function RootLayout({
 						`,
 					}}
 				/>
-				<link rel="canonical" href="https://samieazubike.work" />
 				<meta name="geo.region" content="NG-EN" />
 				<meta name="geo.placename" content="Enugu" />
 				<meta name="geo.position" content="6.4584;7.5464" />

@@ -1,6 +1,7 @@
 export async function fetchGithubContributions(username: string) {
 	const GITHUB_TOKEN = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
-	const CACHE_KEY = `github-contributions-${username}`;
+	// v2: cache now includes totalCommits
+	const CACHE_KEY = `github-contributions-v2-${username}`;
 	const CACHE_TTL = 3600; // 1 hour in seconds
 
 	if (!GITHUB_TOKEN) {
@@ -55,13 +56,17 @@ export async function fetchGithubContributions(username: string) {
         }
         console.log(data)
 
+		const contributionsCollection =
+			data.data?.user?.contributionsCollection;
 		const contributionsData = {
 			totalContributions:
-				data.data?.user?.contributionsCollection?.contributionCalendar
+				contributionsCollection?.contributionCalendar
 					?.totalContributions || 0,
+			totalCommits:
+				(contributionsCollection?.totalCommitContributions || 0) +
+				(contributionsCollection?.restrictedContributionsCount || 0),
 			weeks:
-				data.data?.user?.contributionsCollection?.contributionCalendar
-					?.weeks || [],
+				contributionsCollection?.contributionCalendar?.weeks || [],
 		};
 
 		setCachedData(CACHE_KEY, contributionsData, CACHE_TTL);
@@ -97,6 +102,7 @@ interface ContributionWeek {
 
 interface ContributionsData {
 	totalContributions: number;
+	totalCommits: number;
 	weeks: ContributionWeek[];
 }
 
@@ -128,5 +134,5 @@ function getCachedData(key: string): CachedItem | null {
 
 export function invalidateContributionsCache(username: string): void {
 	if (typeof window === "undefined") return;
-	localStorage.removeItem(`github-contributions-${username}`);
+	localStorage.removeItem(`github-contributions-v2-${username}`);
 }
