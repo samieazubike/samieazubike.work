@@ -92,20 +92,20 @@ export const workExperience: WorkExperience[] = [
 		stack: ["Next.js", "Spring Boot", "Laravel", "AWS"],
 	},
 	{
-		role: "Backend Engineer",
-		company: "Darum",
+		role: "Software Engineer",
+		company: "Easiffy Technologies",
 		period: "2025",
 		description:
-			"Designed and built a Java microservices backend — service discovery, centralized configuration, and resilient inter-service communication with Spring Cloud.",
-		stack: ["Java", "Spring Boot", "Spring Cloud", "Docker"],
+			"Built and deployed Easiffy, a freelance marketplace — a Spring Boot API serving web and mobile with custom messaging and cron-automated order completion, plus a pixel-perfect user dashboard and admin system. Hosted it all on a single optimized AWS instance with PostgreSQL and NGINX.",
+		stack: ["Spring Boot", "PostgreSQL", "NGINX", "AWS"],
 	},
 	{
-		role: "Smart Contract Developer",
-		company: "Web3 Builder Programs (Stellar, Celo, Base)",
-		period: "2024 — Present",
+		role: "Backend Engineer",
+		company: "Safebartter",
+		period: "2026 — Present",
 		description:
-			"Shipped production smart contracts and dApps through builder programs — savings protocols, prediction markets, and payment dApps across multiple chains.",
-		stack: ["Solidity", "Rust", "Soroban", "Hardhat"],
+			"Backend API development for Nigerian Fintech Escrow Platform",
+		stack: ["Laravel", "AWS"],
 	},
 ];
 

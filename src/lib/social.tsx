@@ -1,5 +1,5 @@
 import XIcon from "@mui/icons-material/X";
-import {GithubIcon, LinkedinIcon, MailIcon} from "lucide-react";
+import {GithubIcon, LinkedinIcon, MailIcon, YoutubeIcon} from "lucide-react";
 
 export const social = [
 	{
@@ -16,6 +16,11 @@ export const social = [
 		url: "https://www.linkedin.com/in/samieazubike/",
 		icon: LinkedinIcon,
 		name: "LinkedIn",
+	},
+	{
+		url: "https://youtube.com/@samieazubike",
+		icon: YoutubeIcon,
+		name: "YouTube",
 	},
 	{
 		url: "mailto:samieazubike@gmail.com",
