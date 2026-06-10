@@ -174,6 +174,14 @@ const jsonLd = {
 	},
 };
 
+const websiteJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: "Samie Azubike",
+	alternateName: ["samieazubike.work", "Samie Azubike Portfolio"],
+	url: "https://samieazubike.work",
+};
+
 const serviceJsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Service",
@@ -225,6 +233,12 @@ export default function RootLayout({
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(serviceJsonLd),
+					}}
+				/>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(websiteJsonLd),
 					}}
 				/>
 

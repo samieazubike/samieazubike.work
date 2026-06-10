@@ -15,10 +15,39 @@ export const metadata: Metadata = {
 	},
 };
 
+const breadcrumbJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		{
+			"@type": "ListItem",
+			position: 1,
+			name: "Home",
+			item: "https://samieazubike.work",
+		},
+		{
+			"@type": "ListItem",
+			position: 2,
+			name: "Proof of Work",
+			item: "https://samieazubike.work/proof-of-work",
+		},
+	],
+};
+
 export default function ProofOfWorkLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	return children;
+	return (
+		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(breadcrumbJsonLd),
+				}}
+			/>
+			{children}
+		</>
+	);
 }
