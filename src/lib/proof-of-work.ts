@@ -26,6 +26,15 @@ export interface WorkExperience {
 // TODO: Refine descriptions / add or remove projects as you ship them.
 export const projects: Project[] = [
 	{
+		title: "Nayra",
+		description:
+			"Forms that collect money — a fintech SaaS where anyone builds payment-enabled forms without a gateway account. Non-custodial: Paystack subaccounts per form with instant settlement straight to the user's bank.",
+		tags: ["Next.js", "TypeScript", "Laravel", "Fintech"],
+		live: "https://nayra.com.ng",
+		year: "2026",
+		highlight: "Founder",
+	},
+	{
 		title: "Stellar Wave Hub",
 		description:
 			"A discovery platform for the Stellar Wave Program — explore, rate, and track blockchain research projects and decentralized applications built on Stellar.",
@@ -111,6 +120,13 @@ export const workExperience: WorkExperience[] = [
 
 // TODO: Replace these with your actual leadership positions and dates.
 export const leadership: LeadershipRole[] = [
+	{
+		role: "Founder",
+		organization: "Nayra",
+		period: "2026 — Present",
+		description:
+			"Building Nayra, a payment-collection platform that lets individuals and organizations create forms with built-in Paystack payments — no gateway account needed, funds settle instantly and non-custodially to their bank.",
+	},
 	{
 		role: "Founder & Builder",
 		organization: "Stellar Wave Hub",
